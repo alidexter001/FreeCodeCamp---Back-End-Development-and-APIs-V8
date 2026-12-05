@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Timestamp Microservice</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/3.3.7/css/bootstrap.min.css"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <h1>Timestamp Microservice</h1>
+
+      <hr />
+
+      <h3>Example Usage:</h3>
+      <a href="/api/2015-12-25">[project url]/api/2015-12-25</a><br />
+      <a href="/api/1451001600000">[project url]/api/1451001600000</a>
+
+      <hr />
+
+      <h3>Example Output:</h3>
+      <code>{"unix":1451001600000, "utc":"Fri, 25 Dec 2015 00:00:00 GMT"}</code>
+
+      <hr />
+
+      <form class="form-inline" id="timestamp-form">
+        <div class="form-group">
+          <label for="date-string">Enter a date string or Unix timestamp:</label>
+          <input
+            type="text"
+            class="form-control"
+            id="date-string"
+            name="date-string"
+            placeholder="e.g. 2015-12-25 or 1451001600000"
+          />
+        </div>
+        <button type="submit" class="btn btn-default">Submit</button>
+      </form>
+
+      <hr />
+
+      <div id="result" class="result"></div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+    <script>
+      $(document).ready(function () {
+        $('#timestamp-form').submit(function (event) {
+          event.preventDefault();
+          var dateString = $('#date-string').val().trim();
+          var url = '/api/';
+          if (dateString !== '') {
+            url += encodeURIComponent(dateString);
+          }
+          $.getJSON(url, function (data) {
+            $('#result').html(
+              '<code>{"unix":' +
+                data.unix +
+                ', "utc":"' +
+                data.utc +
+                '"}</code>'
+            );
+          });
+        });
+      });
+    </script>
+  </body>
+</html>
